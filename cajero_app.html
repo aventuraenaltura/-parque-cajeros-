@@ -11,34 +11,22 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
 
   :root {
-    --green: #1D9E75;
-    --green-dark: #0F6E56;
-    --green-light: #E1F5EE;
-    --amber: #BA7517;
-    --amber-light: #FAEEDA;
-    --red: #A32D2D;
-    --red-light: #FCEBEB;
-    --blue: #185FA5;
-    --purple: #534AB7;
-    --bg: #F7F6F2;
-    --surface: #FFFFFF;
-    --border: rgba(0,0,0,0.1);
-    --text: #1a1a18;
-    --text2: #6b6a65;
-    --text3: #9b9a96;
-    --radius: 12px;
-    --radius-lg: 16px;
+    --green: #1D9E75; --green-dark: #0F6E56; --green-light: #E1F5EE;
+    --amber: #BA7517; --amber-light: #FAEEDA;
+    --red: #A32D2D; --red-light: #FCEBEB;
+    --blue: #185FA5; --purple: #534AB7;
+    --bg: #F7F6F2; --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.1); --text: #1a1a18; --text2: #6b6a65; --text3: #9b9a96;
+    --radius: 12px; --radius-lg: 16px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; min-height: 100vh; }
 
-  /* ─── CONFIG (primera vez) ─── */
   .config-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; max-width: 480px; margin: 0 auto; }
   .config-screen h2 { font-size: 20px; margin-bottom: 8px; }
   .config-screen p { font-size: 14px; color: var(--text2); margin-bottom: 20px; }
   .config-screen input { width: 100%; padding: 14px 16px; font-size: 14px; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; font-family: inherit; }
 
-  /* ─── LOGIN ─── */
   .login-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px 24px; background: linear-gradient(160deg, var(--green-light) 0%, var(--bg) 60%); }
   .login-box { background: var(--surface); border-radius: var(--radius-lg); padding: 32px 24px; width: 100%; max-width: 360px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
   .logo { text-align: center; margin-bottom: 28px; }
@@ -46,7 +34,7 @@
   .logo .brand span { color: var(--green); }
   .logo .sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
   .login-box label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; margin-top: 14px; }
-  .login-box input { width: 100%; padding: 14px 16px; font-size: 15px; border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; transition: border-color .15s; }
+  .login-box input { width: 100%; padding: 14px 16px; font-size: 15px; border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; }
   .login-box input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,.12); }
   .login-error { background: var(--red-light); color: var(--red); padding: 10px 14px; border-radius: var(--radius); font-size: 13px; margin-top: 16px; display: none; }
   .login-error.show { display: block; }
@@ -54,8 +42,9 @@
   .btn-big { width: 100%; padding: 16px; font-size: 15px; font-weight: 600; background: var(--green); color: #fff; border: none; border-radius: var(--radius); margin-top: 24px; cursor: pointer; font-family: inherit; transition: background .15s; }
   .btn-big:hover { background: var(--green-dark); }
   .btn-big:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-big.btn-cerrada { background: var(--amber); }
+  .btn-big.btn-cerrada:hover { background: #854F0B; }
 
-  /* ─── APP ─── */
   .header { background: var(--surface); padding: 16px 20px; border-bottom: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
   .header-left .h-title { font-size: 15px; font-weight: 700; }
   .header-left .h-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
@@ -69,6 +58,7 @@
   .alert.show { display: block; }
   .alert-success { background: var(--green-light); color: var(--green-dark); border-left: 3px solid var(--green); }
   .alert-error { background: var(--red-light); color: var(--red); border-left: 3px solid var(--red); }
+  .alert-warning { background: var(--amber-light); color: #854F0B; border-left: 3px solid var(--amber); }
 
   .card { background: var(--surface); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; border: 0.5px solid var(--border); }
   .card-title { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
@@ -79,16 +69,31 @@
   .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); }
   .field .hint { font-size: 11px; color: var(--text3); margin-top: 4px; }
 
-  .precios-info { background: var(--bg); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; font-size: 12px; }
-  .precios-row { display: flex; justify-content: space-between; padding: 2px 0; color: var(--text2); }
-  .precios-row span:last-child { font-family: 'DM Mono', monospace; color: var(--text); font-weight: 500; }
+  /* TOGGLE CAJA CERRADA */
+  .toggle-cerrada { display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: var(--amber-light); border-radius: var(--radius); border: 2px solid #EF9F27; cursor: pointer; transition: all .2s; }
+  .toggle-cerrada.active { background: var(--red-light); border-color: var(--red); }
+  .toggle-checkbox { width: 24px; height: 24px; border: 2px solid var(--amber); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; transition: all .2s; }
+  .toggle-cerrada.active .toggle-checkbox { background: var(--red); border-color: var(--red); }
+  .toggle-checkbox::after { content: ''; width: 12px; height: 12px; opacity: 0; transition: opacity .2s; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M14 4L6 12 2 8l1.5-1.5L6 9l6.5-6.5z'/%3E%3C/svg%3E") no-repeat center; }
+  .toggle-cerrada.active .toggle-checkbox::after { opacity: 1; }
+  .toggle-content { flex: 1; }
+  .toggle-title { font-weight: 700; font-size: 15px; color: var(--amber); margin-bottom: 4px; }
+  .toggle-cerrada.active .toggle-title { color: var(--red); }
+  .toggle-desc { font-size: 12px; color: var(--text2); }
 
-  /* Tabla de actividades - diseño cards */
+  .motivo-cerrada-field { margin-top: 12px; display: none; }
+  .motivo-cerrada-field.show { display: block; }
+  .motivo-cerrada-field label { color: var(--red); font-weight: 700; }
+
+  /* Tabla actividades (deshabilitable cuando caja cerrada) */
+  .acts-disabled { opacity: 0.4; pointer-events: none; }
+
   .act-card { background: var(--surface); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 14px; margin-bottom: 10px; }
   .act-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--border); }
-  .act-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
   .act-name { font-size: 14px; font-weight: 600; flex: 1; }
-  .act-precio-disp { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .precio-display { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text2); margin-bottom: 12px; padding: 8px 10px; background: var(--bg); border-radius: 8px; }
+  .precio-display .ars { color: var(--green); font-family: 'DM Mono', monospace; font-weight: 600; }
+  .precio-display .usd { color: var(--amber); font-family: 'DM Mono', monospace; font-weight: 600; }
 
   .bol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .bol-input-wrap { display: flex; flex-direction: column; gap: 4px; }
@@ -104,16 +109,26 @@
   .act-total-row .n { font-weight: 700; font-family: 'DM Mono', monospace; }
   .act-total-row .m { font-weight: 700; font-family: 'DM Mono', monospace; color: var(--green); }
 
-  /* Totales del día */
   .totals-box { background: linear-gradient(135deg, var(--green-light) 0%, var(--bg) 100%); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
   .t-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; }
   .t-row .l { color: var(--text2); }
   .t-row .v { font-weight: 600; font-family: 'DM Mono', monospace; }
+  .t-row.dif { color: var(--red); }
   .t-row.big { margin-top: 6px; padding-top: 10px; border-top: 0.5px solid var(--border); font-size: 16px; }
   .t-row.big .l { font-weight: 700; color: var(--text); }
   .t-row.big .v { color: var(--green); font-size: 18px; }
 
-  /* Cierre conciliación */
+  .descuento-item { background: var(--red-light); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; border-left: 3px solid var(--red); }
+  .descuento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .descuento-item .field { margin-bottom: 8px; }
+  .descuento-item .field:last-child { margin-bottom: 0; }
+  .descuento-item label { color: var(--red); font-size: 10px; }
+  .descuento-item input, .descuento-item select { padding: 8px 10px; font-size: 14px; }
+  .desc-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .btn-quitar { padding: 5px 11px; font-size: 11px; background: transparent; border: 0.5px solid var(--red); color: var(--red); border-radius: 6px; cursor: pointer; font-family: inherit; }
+  .btn-add-desc { width: 100%; padding: 12px; font-size: 13px; font-weight: 600; background: transparent; color: var(--red); border: 1px dashed var(--red); border-radius: var(--radius); cursor: pointer; font-family: inherit; margin-top: 4px; }
+  .btn-add-desc:hover { background: var(--red-light); }
+
   .cierre-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; align-items: end; }
   .cierre-row .label { font-size: 12px; color: var(--text2); font-weight: 500; padding: 6px 0; align-self: center; }
   .cierre-row input { width: 100%; padding: 10px 12px; font-size: 14px; font-family: 'DM Mono', monospace; text-align: right; border: 1px solid var(--border); border-radius: 8px; }
@@ -135,33 +150,40 @@
   .foto-preview { margin-top: 10px; }
   .foto-preview img { max-width: 100%; max-height: 240px; border-radius: var(--radius); }
 
-  /* Botón de guardar fijo abajo */
   .save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); padding: 14px 16px; border-top: 0.5px solid var(--border); z-index: 20; }
   .save-bar .inner { max-width: 600px; margin: 0 auto; }
 
-  /* Loader */
   .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 8px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Modal info */
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
   .modal-overlay.open { display: flex; }
   .modal-box { background: var(--surface); border-radius: var(--radius-lg); padding: 22px; max-width: 400px; width: 100%; }
   .modal-box h3 { font-size: 17px; margin-bottom: 10px; }
-  .modal-box p { color: var(--text2); font-size: 14px; margin-bottom: 14px; }
+  .modal-box p { color: var(--text2); font-size: 14px; margin-bottom: 14px; white-space: pre-line; }
+
+  .loading-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px; gap: 16px; color: var(--text2); }
+  .loading-spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; }
+
+  /* Pantalla bloqueada */
+  .blocked-banner { background: var(--red-light); border: 2px solid var(--red); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; display: none; }
+  .blocked-banner.show { display: block; }
+  .blocked-banner .titulo { color: var(--red); font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .blocked-banner .desc { color: var(--text2); font-size: 13px; }
+  .blocked-fields { opacity: 0.4; pointer-events: none; }
 </style>
 </head>
 <body>
 
-<!-- ═══ PANTALLA DE CONFIGURACIÓN INICIAL ═══ -->
+<!-- ═══ CONFIG ═══ -->
 <div id="config-screen" class="config-screen" style="display:none">
   <h2>Configuración inicial</h2>
-  <p>Pegá acá la URL del Apps Script que te pasó el administrador. Solo se pide una vez.</p>
+  <p>Pegá acá la URL del Apps Script que te pasó el administrador.</p>
   <input type="url" id="config-url" placeholder="https://script.google.com/macros/s/.../exec">
   <button class="btn-big" onclick="guardarConfig()">Guardar y continuar</button>
 </div>
 
-<!-- ═══ PANTALLA DE LOGIN ═══ -->
+<!-- ═══ LOGIN ═══ -->
 <div id="login-screen" class="login-screen" style="display:none">
   <div class="login-box">
     <div class="logo">
@@ -180,7 +202,13 @@
   </div>
 </div>
 
-<!-- ═══ APP PRINCIPAL ═══ -->
+<!-- ═══ LOADING ═══ -->
+<div id="loading-screen" class="loading-screen" style="display:none">
+  <div class="loading-spinner"></div>
+  <div id="loading-msg">Cargando precios…</div>
+</div>
+
+<!-- ═══ APP ═══ -->
 <div id="app-screen" style="display:none">
   <div class="header">
     <div class="header-left">
@@ -193,120 +221,122 @@
   <div class="main">
     <div id="alert-app" class="alert"></div>
 
+    <!-- Banner de fecha bloqueada (calendario o duplicado) -->
+    <div id="blocked-banner" class="blocked-banner">
+      <div class="titulo" id="blocked-titulo">⊘ Fecha bloqueada</div>
+      <div class="desc" id="blocked-desc">—</div>
+    </div>
+
     <!-- Fecha -->
     <div class="card">
       <div class="card-title">Día de trabajo</div>
       <div class="field">
         <label>Fecha</label>
-        <input type="date" id="fecha">
+        <input type="date" id="fecha" onchange="verificarFechaSeleccionada()">
       </div>
     </div>
 
-    <!-- Precios -->
-    <div class="card" id="precios-card" style="display:none">
-      <div class="card-title">Precios de referencia</div>
-      <div class="precios-info" id="precios-info"></div>
-      <div class="field">
-        <label>¿Cambió algún precio? Editá acá</label>
-        <div id="precios-edit"></div>
-      </div>
-    </div>
-
-    <!-- Ventas por actividad -->
-    <div class="card">
-      <div class="card-title">Ventas del día por actividad</div>
-      <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Ingresá cantidad de boletos vendidos por cada medio de pago</p>
-      <div id="acts-container"></div>
-    </div>
-
-    <!-- Totales del día -->
-    <div class="card">
-      <div class="card-title">Totales del día</div>
-      <div class="totals-box">
-        <div class="t-row"><span class="l">Boletos totales</span><span class="v" id="tot-boletos">0</span></div>
-        <div class="t-row"><span class="l">Efectivo ARS</span><span class="v" id="tot-ef">$0</span></div>
-        <div class="t-row"><span class="l">Efectivo USD</span><span class="v" id="tot-usd">U$D 0</span></div>
-        <div class="t-row"><span class="l">Mercado Pago</span><span class="v" id="tot-mp">$0</span></div>
-        <div class="t-row"><span class="l">Lapos (tarjeta)</span><span class="v" id="tot-lapos">$0</span></div>
-        <div class="t-row big"><span class="l">Total ARS</span><span class="v" id="tot-ars">$0</span></div>
-      </div>
-    </div>
-
-    <!-- Descuento -->
-    <div class="card">
-      <div class="card-title">Descuentos (si hubo)</div>
-      <div class="field">
-        <label>Monto descuento ARS</label>
-        <input type="number" id="desc-monto" placeholder="0" min="0" oninput="recalcTotales()">
-      </div>
-      <div class="field">
-        <label>Motivo</label>
-        <input type="text" id="desc-motivo" placeholder="grupo escolar, promo...">
-      </div>
-    </div>
-
-    <!-- Valor Z -->
-    <div class="card">
-      <div class="card-title">Valor Z</div>
-      <div class="z-field">
-        <div class="field" style="margin-bottom:0">
-          <label>📋 Valor Z de la registradora fiscal</label>
-          <input type="number" id="valor-z" placeholder="0" min="0" step="0.01">
-          <div class="hint">Anotá el valor Z del cierre fiscal del día</div>
+    <!-- TOGGLE CAJA CERRADA -->
+    <div class="card" id="card-cerrada">
+      <div class="card-title">Estado del día</div>
+      <div class="toggle-cerrada" id="toggle-cerrada" onclick="toggleCajaCerrada()">
+        <div class="toggle-checkbox"></div>
+        <div class="toggle-content">
+          <div class="toggle-title" id="toggle-title">⊘ No se abrió esta boletería hoy</div>
+          <div class="toggle-desc" id="toggle-desc">Marcá esta opción si no hubo actividad y guardá igual el cierre con todo en cero.</div>
         </div>
       </div>
-    </div>
-
-    <!-- Cierre conciliación -->
-    <div class="card">
-      <div class="card-title">Cierre · Diferencias con la caja real</div>
-      <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Contá la caja física y los cierres de lote (MP y Lapos) e ingresá los valores reales</p>
-      <div class="cierre-row-header">
-        <span>Concepto</span>
-        <span>Planilla</span>
-        <span>Caja real</span>
-      </div>
-      <div class="cierre-row">
-        <div class="label">Efectivo ARS</div>
-        <div class="planilla" id="p-ef">$0</div>
-        <input type="number" id="r-ef" placeholder="0" min="0" oninput="recalcDifs()">
-      </div>
-      <div class="dif" id="d-ef" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
-
-      <div class="cierre-row">
-        <div class="label">Efectivo USD</div>
-        <div class="planilla" id="p-usd">U$D 0</div>
-        <input type="number" id="r-usd" placeholder="0" min="0" step="0.01" class="usd-input" oninput="recalcDifs()">
-      </div>
-      <div class="dif" id="d-usd" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
-
-      <div class="cierre-row">
-        <div class="label">Mercado Pago</div>
-        <div class="planilla" id="p-mp">$0</div>
-        <input type="number" id="r-mp" placeholder="0" min="0" oninput="recalcDifs()">
-      </div>
-      <div class="dif" id="d-mp" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
-
-      <div class="cierre-row">
-        <div class="label">Lapos</div>
-        <div class="planilla" id="p-lapos">$0</div>
-        <input type="number" id="r-lapos" placeholder="0" min="0" oninput="recalcDifs()">
-      </div>
-      <div class="dif" id="d-lapos" style="text-align:right;margin-top:-8px">—</div>
-    </div>
-
-    <!-- Foto -->
-    <div class="card">
-      <div class="card-title">Foto de la planilla</div>
-      <div class="file-upload-box">
-        <input type="file" id="foto" accept="image/*" capture="environment" onchange="cargarFoto()" style="display:none">
-        <label for="foto" class="file-upload-label">📎 Tomar o elegir foto</label>
-        <div class="foto-preview" id="foto-preview" style="display:none"></div>
+      <div class="motivo-cerrada-field" id="motivo-cerrada-field">
+        <label>Motivo (obligatorio)</label>
+        <input type="text" id="motivo-cerrada" placeholder="Ej: lluvia, falta de personal, sin reservas..." class="field-input">
       </div>
     </div>
+
+    <!-- Contenido normal de cierre (se deshabilita si caja cerrada) -->
+    <div id="contenido-normal">
+
+      <div class="card">
+        <div class="card-title">Ventas del día por actividad</div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Ingresá la cantidad de boletos vendidos por cada medio de pago</p>
+        <div id="acts-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Totales del día</div>
+        <div class="totals-box" id="totals-box">
+          <div class="t-row"><span class="l">Boletos totales</span><span class="v" id="tot-boletos">0</span></div>
+          <div class="t-row"><span class="l">Efectivo ARS</span><span class="v" id="tot-ef">$0</span></div>
+          <div class="t-row dif" id="tr-desc-ef" style="display:none"><span class="l">↳ Descuentos efectivo</span><span class="v" id="desc-ef">-$0</span></div>
+          <div class="t-row"><span class="l">Efectivo USD</span><span class="v" id="tot-usd">U$D 0</span></div>
+          <div class="t-row dif" id="tr-desc-usd" style="display:none"><span class="l">↳ Descuentos USD</span><span class="v" id="desc-usd">-$0</span></div>
+          <div class="t-row"><span class="l">Mercado Pago</span><span class="v" id="tot-mp">$0</span></div>
+          <div class="t-row dif" id="tr-desc-mp" style="display:none"><span class="l">↳ Descuentos MP</span><span class="v" id="desc-mp">-$0</span></div>
+          <div class="t-row"><span class="l">Lapos (tarjeta)</span><span class="v" id="tot-lapos">$0</span></div>
+          <div class="t-row dif" id="tr-desc-lapos" style="display:none"><span class="l">↳ Descuentos Lapos</span><span class="v" id="desc-lapos">-$0</span></div>
+          <div class="t-row big"><span class="l">Total ARS</span><span class="v" id="tot-ars">$0</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Descuentos</div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Si hubo descuentos, agregá uno por cada caso.</p>
+        <div id="descuentos-container"></div>
+        <button class="btn-add-desc" onclick="agregarDescuento()">+ Agregar descuento</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Valor Z</div>
+        <div class="z-field">
+          <div class="field" style="margin-bottom:0">
+            <label>📋 Valor Z de la registradora fiscal</label>
+            <input type="number" id="valor-z" placeholder="0" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cierre · Diferencias con la caja real</div>
+        <div class="cierre-row-header">
+          <span>Concepto</span><span>Planilla</span><span>Caja real</span>
+        </div>
+        <div class="cierre-row">
+          <div class="label">Efectivo ARS</div>
+          <div class="planilla" id="p-ef">$0</div>
+          <input type="number" id="r-ef" placeholder="0" min="0" oninput="recalcDifs()">
+        </div>
+        <div class="dif" id="d-ef" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
+        <div class="cierre-row">
+          <div class="label">Efectivo USD</div>
+          <div class="planilla" id="p-usd">U$D 0</div>
+          <input type="number" id="r-usd" placeholder="0" min="0" step="0.01" class="usd-input" oninput="recalcDifs()">
+        </div>
+        <div class="dif" id="d-usd" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
+        <div class="cierre-row">
+          <div class="label">Mercado Pago</div>
+          <div class="planilla" id="p-mp">$0</div>
+          <input type="number" id="r-mp" placeholder="0" min="0" oninput="recalcDifs()">
+        </div>
+        <div class="dif" id="d-mp" style="text-align:right;margin-top:-8px;margin-bottom:12px">—</div>
+        <div class="cierre-row">
+          <div class="label">Lapos</div>
+          <div class="planilla" id="p-lapos">$0</div>
+          <input type="number" id="r-lapos" placeholder="0" min="0" oninput="recalcDifs()">
+        </div>
+        <div class="dif" id="d-lapos" style="text-align:right;margin-top:-8px">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Foto de la planilla</div>
+        <div class="file-upload-box">
+          <input type="file" id="foto" accept="image/*" capture="environment" onchange="cargarFoto()" style="display:none">
+          <label for="foto" class="file-upload-label">📎 Tomar o elegir foto</label>
+          <div class="foto-preview" id="foto-preview" style="display:none"></div>
+        </div>
+      </div>
+
+    </div><!-- /contenido-normal -->
   </div>
 
-  <!-- Botón de guardar fijo -->
   <div class="save-bar">
     <div class="inner">
       <button class="btn-big" id="btn-guardar" onclick="guardarCierre()">Guardar cierre del día</button>
@@ -314,11 +344,11 @@
   </div>
 </div>
 
-<!-- Modal confirmación -->
+<!-- Modal -->
 <div class="modal-overlay" id="modal-confirm">
   <div class="modal-box">
     <h3 id="modal-title">¿Confirmás el envío?</h3>
-    <p id="modal-body">Se va a registrar el cierre de caja en el sistema. ¿Seguís?</p>
+    <p id="modal-body">—</p>
     <div style="display:flex;gap:8px;margin-top:20px">
       <button class="btn-big" style="background:var(--bg);color:var(--text);flex:1" onclick="cerrarModal()">Cancelar</button>
       <button class="btn-big" id="btn-confirmar" style="flex:1">Confirmar</button>
@@ -327,266 +357,367 @@
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// CONFIGURACIÓN Y ESTADO
-// ═══════════════════════════════════════════════════════════════
-const ACTIVIDADES = [
-  {id:'TIROLESA',   lbl:'Tirolesa',        color:'#534AB7', bol:'b1'},
-  {id:'ARQUERIA',   lbl:'Arquería',         color:'#1D9E75', bol:'b1'},
-  {id:'AVENTURA',   lbl:'Av. Escondida',    color:'#D85A30', bol:'b1'},
-  {id:'PARQUE',     lbl:'Parque Aéreo',     color:'#378ADD', bol:'b2'},
-  {id:'PROM1',      lbl:'Prom Tiro+Parque', color:'#7F77DD', bol:'b1'},
-  {id:'PROM2',      lbl:'Prom Tiro+Arq',    color:'#BA7517', bol:'b1'}
-];
-
 let session = null;
 let serverUrl = localStorage.getItem('pav_url') || '';
 let fotoData = null;
-let precios = {};
+let precios = [];
+let descuentos = [];
+let descuentoCounter = 0;
+let cajaCerrada = false;
+let fechaBloqueada = false;
 
-// ═══════════════════════════════════════════════════════════════
-// CONFIG INICIAL
-// ═══════════════════════════════════════════════════════════════
+const MEDIOS = [
+  {key:'ef',    label:'Efectivo ARS'},
+  {key:'usd',   label:'Efectivo USD (cantidad billetes)'},
+  {key:'mp',    label:'Mercado Pago'},
+  {key:'lapos', label:'Lapos (tarjeta)'}
+];
+
 function guardarConfig() {
   const url = document.getElementById('config-url').value.trim();
-  if (!url || !url.startsWith('https://script.google.com/')) {
-    alert('La URL debe empezar con https://script.google.com/');
-    return;
-  }
+  if (!url || !url.startsWith('https://script.google.com/')) { alert('La URL debe empezar con https://script.google.com/'); return; }
   localStorage.setItem('pav_url', url);
   serverUrl = url;
   mostrarPantalla('login');
 }
-
 function resetearConfig() {
-  if (confirm('¿Cambiar la URL del servidor? Vas a tener que ingresarla de nuevo.')) {
-    localStorage.removeItem('pav_url');
-    location.reload();
-  }
+  if (confirm('¿Cambiar la URL del servidor?')) { localStorage.removeItem('pav_url'); location.reload(); }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// LLAMADAS AL SERVIDOR (Apps Script)
-// ═══════════════════════════════════════════════════════════════
 async function llamarAPI(data) {
   if (!serverUrl) throw new Error('Falta configurar la URL del servidor');
   try {
     const resp = await fetch(serverUrl, {
-      method: 'POST',
-      body: JSON.stringify(data),
-      headers: {'Content-Type': 'text/plain'}, // evitamos CORS preflight
-      redirect: 'follow'
+      method: 'POST', body: JSON.stringify(data),
+      headers: {'Content-Type': 'text/plain'}, redirect: 'follow'
     });
     return await resp.json();
-  } catch (err) {
-    throw new Error('Sin conexión o URL incorrecta. Revisá tu internet.');
-  }
+  } catch (err) { throw new Error('Sin conexión o URL incorrecta. Revisá tu internet.'); }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// LOGIN
-// ═══════════════════════════════════════════════════════════════
 async function hacerLogin() {
   const user = document.getElementById('login-user').value.trim();
   const pass = document.getElementById('login-pass').value.trim();
   const errBox = document.getElementById('login-error');
   const btn = document.getElementById('btn-login');
   errBox.classList.remove('show');
-
-  if (!user || !pass) {
-    errBox.textContent = 'Completá usuario y clave';
-    errBox.classList.add('show');
-    return;
-  }
-
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Verificando…';
-
+  if (!user || !pass) { errBox.textContent='Completá usuario y clave'; errBox.classList.add('show'); return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Verificando…';
   try {
     const res = await llamarAPI({action: 'login', usuario: user, clave: pass});
     if (res.ok) {
       if (res.boleteria === 'admin') {
-        errBox.textContent = 'Los administradores usan la app de escritorio, no la de cajero';
+        errBox.textContent='Los administradores usan la app de escritorio';
         errBox.classList.add('show');
-        btn.disabled = false;
-        btn.textContent = 'Ingresar';
-        return;
+        btn.disabled=false; btn.textContent='Ingresar'; return;
       }
       session = {...res, clave: pass};
       sessionStorage.setItem('pav_session', JSON.stringify(session));
-      mostrarApp();
-    } else {
-      errBox.textContent = res.error || 'Error al ingresar';
-      errBox.classList.add('show');
-    }
-  } catch (err) {
-    errBox.textContent = err.message;
-    errBox.classList.add('show');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Ingresar';
-  }
+      cargarPreciosYMostrar();
+    } else { errBox.textContent = res.error || 'Error al ingresar'; errBox.classList.add('show'); }
+  } catch (err) { errBox.textContent = err.message; errBox.classList.add('show'); }
+  finally { btn.disabled = false; btn.textContent = 'Ingresar'; }
 }
 
 function cerrarSesion() {
   if (!confirm('¿Cerrar sesión?')) return;
   sessionStorage.removeItem('pav_session');
-  session = null;
-  location.reload();
+  session = null; location.reload();
 }
 
-// ═══════════════════════════════════════════════════════════════
-// MOSTRAR APP
-// ═══════════════════════════════════════════════════════════════
+async function cargarPreciosYMostrar() {
+  mostrarPantalla('loading');
+  try {
+    const res = await llamarAPI({action: 'getPrecios', usuario: session.usuario, clave: session.clave});
+    if (res.ok) {
+      precios = res.precios;
+      localStorage.setItem('pav_precios_cache', JSON.stringify(precios));
+      mostrarApp();
+    } else {
+      const cache = localStorage.getItem('pav_precios_cache');
+      if (cache) { precios = JSON.parse(cache); mostrarApp(); }
+      else { sessionStorage.removeItem('pav_session'); location.reload(); }
+    }
+  } catch (err) {
+    const cache = localStorage.getItem('pav_precios_cache');
+    if (cache) {
+      precios = JSON.parse(cache);
+      mostrarAlerta('⚠ Sin conexión. Usando precios guardados', 'warning');
+      mostrarApp();
+    } else { alert('Sin conexión y sin precios guardados.'); location.reload(); }
+  }
+}
+
 function mostrarApp() {
   mostrarPantalla('app');
   document.getElementById('app-title').textContent = session.boleteria==='b1' ? 'Boletería Tirolesa' : 'Boletería Parque Aéreo';
   const subEl = document.getElementById('app-user');
   subEl.textContent = session.nombre;
   subEl.className = 'h-sub ' + session.boleteria;
-  // Fecha de hoy
   document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
-
-  // Cargar precios locales previos (si los hay)
-  precios = JSON.parse(localStorage.getItem('pav_precios_'+session.boleteria) || '{}');
   construirActividades();
+  descuentos = [];
+  renderDescuentos();
+  // Verificar fecha de hoy contra el calendario y duplicados
+  verificarFechaSeleccionada();
 }
 
 function mostrarPantalla(p) {
-  ['config','login','app'].forEach(id => {
+  ['config','login','loading','app'].forEach(id => {
     document.getElementById(id+'-screen').style.display = 'none';
   });
-  document.getElementById(p+'-screen').style.display = 'block';
+  document.getElementById(p+'-screen').style.display = 'flex';
+  if (p === 'app') document.getElementById(p+'-screen').style.display = 'block';
 }
 
 // ═══════════════════════════════════════════════════════════════
-// ACTIVIDADES (filtradas por boletería)
+// VERIFICACIÓN DE FECHA (calendario + duplicados)
 // ═══════════════════════════════════════════════════════════════
-function actsDeMiBoleteria() {
-  return ACTIVIDADES.filter(a => a.bol === session.boleteria);
+async function verificarFechaSeleccionada() {
+  const fecha = document.getElementById('fecha').value;
+  if (!fecha) return;
+  const banner = document.getElementById('blocked-banner');
+  const btn = document.getElementById('btn-guardar');
+  banner.classList.remove('show');
+  fechaBloqueada = false;
+  document.getElementById('contenido-normal').classList.remove('blocked-fields');
+  document.getElementById('card-cerrada').classList.remove('blocked-fields');
+  btn.disabled = false;
+
+  try {
+    const res = await llamarAPI({
+      action: 'verificarFecha',
+      usuario: session.usuario, clave: session.clave, fecha
+    });
+    if (!res.ok) {
+      fechaBloqueada = true;
+      banner.classList.add('show');
+      if (res.tipo === 'calendario') {
+        document.getElementById('blocked-titulo').textContent = '⊘ Cierre del complejo · ' + (res.motivo || '');
+        document.getElementById('blocked-desc').textContent = 'Esta fecha está bloqueada en el calendario. No se puede cargar caja.';
+      } else if (res.tipo === 'duplicado') {
+        document.getElementById('blocked-titulo').textContent = '⚠ Cierre ya cargado';
+        document.getElementById('blocked-desc').textContent = res.error;
+      } else {
+        document.getElementById('blocked-titulo').textContent = '⊘ ' + (res.error || 'Fecha bloqueada');
+        document.getElementById('blocked-desc').textContent = '';
+      }
+      document.getElementById('contenido-normal').classList.add('blocked-fields');
+      document.getElementById('card-cerrada').classList.add('blocked-fields');
+      btn.disabled = true;
+    }
+  } catch (err) {
+    // Sin conexión, no bloqueamos preventivamente — el guardar verificará igual
+  }
 }
 
+// ═══════════════════════════════════════════════════════════════
+// TOGGLE CAJA CERRADA
+// ═══════════════════════════════════════════════════════════════
+function toggleCajaCerrada() {
+  if (fechaBloqueada) return;
+  cajaCerrada = !cajaCerrada;
+  const tog = document.getElementById('toggle-cerrada');
+  const motivoField = document.getElementById('motivo-cerrada-field');
+  const contenido = document.getElementById('contenido-normal');
+  const titulo = document.getElementById('toggle-title');
+  if (cajaCerrada) {
+    tog.classList.add('active');
+    motivoField.classList.add('show');
+    contenido.classList.add('acts-disabled');
+    titulo.textContent = '⊘ Caja cerrada — sin actividad';
+    // Limpiar todos los campos
+    limpiarCamposVenta();
+  } else {
+    tog.classList.remove('active');
+    motivoField.classList.remove('show');
+    contenido.classList.remove('acts-disabled');
+    titulo.textContent = '⊘ No se abrió esta boletería hoy';
+  }
+}
+
+function limpiarCamposVenta() {
+  precios.forEach(p => {
+    ['v-ef-','v-usd-','v-mp-','v-lapos-'].forEach(pre => {
+      const el = document.getElementById(pre+p.id); if (el) el.value = '';
+    });
+  });
+  ['valor-z','r-ef','r-usd','r-mp','r-lapos'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  descuentos = [];
+  renderDescuentos();
+  recalcTotales();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ACTIVIDADES
+// ═══════════════════════════════════════════════════════════════
 function construirActividades() {
   const cont = document.getElementById('acts-container');
-  const acts = actsDeMiBoleteria();
-  cont.innerHTML = acts.map(a => `
+  if (!precios.length) {
+    cont.innerHTML = '<p style="color:var(--text3);text-align:center;padding:20px">No hay actividades cargadas. Pedile al administrador que las cargue en Lista de precios.</p>';
+    return;
+  }
+  cont.innerHTML = precios.map(p => `
     <div class="act-card">
       <div class="act-card-header">
-        <span class="act-dot" style="background:${a.color}"></span>
-        <span class="act-name">${a.lbl}</span>
-        <span class="act-precio-disp" id="p-disp-${a.id}">—</span>
+        <span class="act-name">${p.actividad}</span>
       </div>
-      <div class="field" style="margin-bottom:10px">
-        <label>Precio ARS</label>
-        <input type="number" id="precio-${a.id}" placeholder="0" min="0" oninput="editarPrecio('${a.id}')" value="${precios[a.id]||''}">
+      <div class="precio-display">
+        <span>Precio: <span class="ars">${fmt(p.ars)}</span></span>
+        ${p.usd > 0 ? `<span>USD: <span class="usd">U$D ${p.usd.toFixed(2)}</span></span>` : ''}
       </div>
       <div class="bol-grid">
         <div class="bol-input-wrap">
-          <label>Efectivo ARS</label>
-          <input type="number" id="v-ef-${a.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
-          <span class="bol-sub" id="s-ef-${a.id}">$0</span>
+          <label>Cant. EFT</label>
+          <input type="number" id="v-ef-${p.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
+          <span class="bol-sub" id="s-ef-${p.id}">$0</span>
         </div>
         <div class="bol-input-wrap">
-          <label>Efectivo USD</label>
-          <input type="number" id="v-usd-${a.id}" placeholder="0" min="0" inputmode="numeric" class="usd-input" oninput="recalcTotales()">
-          <span class="bol-sub usd" id="s-usd-${a.id}">U$D 0</span>
+          <label>Cant. USD</label>
+          <input type="number" id="v-usd-${p.id}" placeholder="0" min="0" inputmode="numeric" class="usd-input" oninput="recalcTotales()">
+          <span class="bol-sub usd" id="s-usd-${p.id}">0 boletos</span>
         </div>
         <div class="bol-input-wrap">
-          <label>Mercado Pago</label>
-          <input type="number" id="v-mp-${a.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
-          <span class="bol-sub" id="s-mp-${a.id}">$0</span>
+          <label>Cant. Mercado Pago</label>
+          <input type="number" id="v-mp-${p.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
+          <span class="bol-sub" id="s-mp-${p.id}">$0</span>
         </div>
         <div class="bol-input-wrap">
-          <label>Lapos</label>
-          <input type="number" id="v-lapos-${a.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
-          <span class="bol-sub" id="s-lapos-${a.id}">$0</span>
+          <label>Cant. Lapos</label>
+          <input type="number" id="v-lapos-${p.id}" placeholder="0" min="0" inputmode="numeric" oninput="recalcTotales()">
+          <span class="bol-sub" id="s-lapos-${p.id}">$0</span>
         </div>
       </div>
       <div class="act-total-row">
         <span style="color:var(--text2);font-size:12px">Total</span>
-        <span><span class="n" id="tn-${a.id}">0</span> · <span class="m" id="tm-${a.id}">$0</span></span>
+        <span><span class="n" id="tn-${p.id}">0</span> boletos · <span class="m" id="tm-${p.id}">$0</span></span>
       </div>
     </div>
   `).join('');
   recalcTotales();
 }
 
-function editarPrecio(id) {
-  const v = parseFloat(document.getElementById('precio-'+id).value) || 0;
-  precios[id] = v;
-  localStorage.setItem('pav_precios_'+session.boleteria, JSON.stringify(precios));
-  const disp = document.getElementById('p-disp-'+id);
-  if (disp) disp.textContent = v ? fmt(v) : '—';
+function agregarDescuento() {
+  if (cajaCerrada) return;
+  const id = 'desc_' + (++descuentoCounter);
+  descuentos.push({id, medio: 'ef', monto: 0, motivo: ''});
+  renderDescuentos();
+  setTimeout(() => { const el = document.getElementById('d-monto-'+id); if (el) el.focus(); }, 50);
+}
+
+function quitarDescuento(id) {
+  descuentos = descuentos.filter(d => d.id !== id);
+  renderDescuentos(); recalcTotales();
+}
+
+function actualizarDescuento(id, campo, valor) {
+  const d = descuentos.find(x => x.id === id);
+  if (!d) return;
+  if (campo === 'monto') d.monto = parseFloat(valor) || 0;
+  else d[campo] = valor;
   recalcTotales();
 }
 
-// ═══════════════════════════════════════════════════════════════
-// CÁLCULOS
-// ═══════════════════════════════════════════════════════════════
+function renderDescuentos() {
+  const cont = document.getElementById('descuentos-container');
+  if (descuentos.length === 0) {
+    cont.innerHTML = '<p style="color:var(--text3);text-align:center;padding:14px;font-size:12px">No hay descuentos cargados</p>';
+    return;
+  }
+  cont.innerHTML = descuentos.map(d => `
+    <div class="descuento-item">
+      <div class="descuento-grid">
+        <div class="field">
+          <label>Aplicar a</label>
+          <select onchange="actualizarDescuento('${d.id}','medio',this.value)">
+            ${MEDIOS.map(m => `<option value="${m.key}" ${m.key===d.medio?'selected':''}>${m.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Monto ARS</label>
+          <input type="number" id="d-monto-${d.id}" placeholder="0" min="0" value="${d.monto||''}" oninput="actualizarDescuento('${d.id}','monto',this.value)">
+        </div>
+      </div>
+      <div class="field">
+        <label>Motivo</label>
+        <input type="text" placeholder="grupo escolar, promo cumpleaños..." value="${d.motivo||''}" oninput="actualizarDescuento('${d.id}','motivo',this.value)">
+      </div>
+      <div class="desc-actions">
+        <button class="btn-quitar" onclick="quitarDescuento('${d.id}')">✕ Quitar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function totalDescuentosPorMedio(medio) {
+  return descuentos.filter(d => d.medio === medio).reduce((s, d) => s + (d.monto||0), 0);
+}
+
 function fmt(n) { return '$'+Math.round(n).toLocaleString('es-AR'); }
 
 function recalcTotales() {
-  const acts = actsDeMiBoleteria();
-  let boletos = 0, sEf = 0, sUsd = 0, sMp = 0, sLapos = 0;
-
-  acts.forEach(a => {
-    const precio = parseFloat(document.getElementById('precio-'+a.id)?.value) || 0;
-    const bEf = parseInt(document.getElementById('v-ef-'+a.id)?.value) || 0;
-    const bUsd = parseInt(document.getElementById('v-usd-'+a.id)?.value) || 0;
-    const bMp = parseInt(document.getElementById('v-mp-'+a.id)?.value) || 0;
-    const bLapos = parseInt(document.getElementById('v-lapos-'+a.id)?.value) || 0;
+  let boletos = 0, sEf = 0, sUsdCant = 0, sMp = 0, sLapos = 0;
+  precios.forEach(p => {
+    const bEf = parseInt(document.getElementById('v-ef-'+p.id)?.value) || 0;
+    const bUsd = parseInt(document.getElementById('v-usd-'+p.id)?.value) || 0;
+    const bMp = parseInt(document.getElementById('v-mp-'+p.id)?.value) || 0;
+    const bLapos = parseInt(document.getElementById('v-lapos-'+p.id)?.value) || 0;
     const totBol = bEf+bUsd+bMp+bLapos;
-    const aEf = precio*bEf, aMp = precio*bMp, aLapos = precio*bLapos, aUsd = bUsd; // USD: no convertimos, solo contamos cantidad de boletos USD
-
-    // Para USD necesitamos un "precio USD". Como no lo tenemos acá, mostramos cantidad de boletos en USD y dejamos que se registre como billetes.
-    // Simplificado: el valor USD en efectivo se calcula aparte en el cierre (lo que cuenta el cajero).
-
+    const aEf = p.ars*bEf, aMp = p.ars*bMp, aLapos = p.ars*bLapos;
     const setSub = (elId, v, txt) => {
-      const el = document.getElementById(elId);
-      if (!el) return;
+      const el = document.getElementById(elId); if (!el) return;
       if (v) { el.textContent = txt; el.classList.add('show'); }
       else el.classList.remove('show');
     };
-    setSub('s-ef-'+a.id, aEf, fmt(aEf));
-    setSub('s-usd-'+a.id, bUsd, bUsd+' boletos');
-    setSub('s-mp-'+a.id, aMp, fmt(aMp));
-    setSub('s-lapos-'+a.id, aLapos, fmt(aLapos));
-
-    document.getElementById('tn-'+a.id).textContent = totBol;
-    document.getElementById('tm-'+a.id).textContent = fmt(aEf+aMp+aLapos);
-
+    setSub('s-ef-'+p.id, aEf, fmt(aEf));
+    setSub('s-usd-'+p.id, bUsd, bUsd+' boletos');
+    setSub('s-mp-'+p.id, aMp, fmt(aMp));
+    setSub('s-lapos-'+p.id, aLapos, fmt(aLapos));
+    document.getElementById('tn-'+p.id).textContent = totBol;
+    document.getElementById('tm-'+p.id).textContent = fmt(aEf+aMp+aLapos);
     boletos += totBol;
-    sEf += aEf; sUsd += bUsd; sMp += aMp; sLapos += aLapos;
+    sEf += aEf; sUsdCant += bUsd; sMp += aMp; sLapos += aLapos;
   });
-
-  // Totales del día (ARS, sin el USD convertido porque no tenemos cotización acá)
-  const desc = parseFloat(document.getElementById('desc-monto')?.value) || 0;
+  const dEf = totalDescuentosPorMedio('ef');
+  const dUsd = totalDescuentosPorMedio('usd');
+  const dMp = totalDescuentosPorMedio('mp');
+  const dLapos = totalDescuentosPorMedio('lapos');
+  const efNeto = sEf - dEf, mpNeto = sMp - dMp, laposNeto = sLapos - dLapos;
   document.getElementById('tot-boletos').textContent = boletos;
-  document.getElementById('tot-ef').textContent = fmt(sEf);
-  document.getElementById('tot-usd').textContent = sUsd+' boletos USD';
-  document.getElementById('tot-mp').textContent = fmt(sMp);
-  document.getElementById('tot-lapos').textContent = fmt(sLapos);
-  document.getElementById('tot-ars').textContent = fmt(sEf+sMp+sLapos-desc);
-
-  // Planilla en cierre
-  document.getElementById('p-ef').textContent = fmt(sEf);
-  document.getElementById('p-usd').textContent = sUsd+' billetes';
-  document.getElementById('p-mp').textContent = fmt(sMp);
-  document.getElementById('p-lapos').textContent = fmt(sLapos);
+  document.getElementById('tot-ef').textContent = fmt(efNeto);
+  document.getElementById('tot-usd').textContent = sUsdCant+' boletos USD';
+  document.getElementById('tot-mp').textContent = fmt(mpNeto);
+  document.getElementById('tot-lapos').textContent = fmt(laposNeto);
+  document.getElementById('tot-ars').textContent = fmt(efNeto + mpNeto + laposNeto);
+  const showDesc = (rowId, valId, monto) => {
+    const row = document.getElementById(rowId);
+    if (monto > 0) { row.style.display='flex'; document.getElementById(valId).textContent = '-'+fmt(monto); }
+    else row.style.display='none';
+  };
+  showDesc('tr-desc-ef', 'desc-ef', dEf);
+  showDesc('tr-desc-usd', 'desc-usd', dUsd);
+  showDesc('tr-desc-mp', 'desc-mp', dMp);
+  showDesc('tr-desc-lapos', 'desc-lapos', dLapos);
+  document.getElementById('p-ef').textContent = fmt(efNeto);
+  document.getElementById('p-usd').textContent = sUsdCant+' billetes';
+  document.getElementById('p-mp').textContent = fmt(mpNeto);
+  document.getElementById('p-lapos').textContent = fmt(laposNeto);
   recalcDifs();
 }
 
 function recalcDifs() {
-  const acts = actsDeMiBoleteria();
   let sEf=0, sUsdCant=0, sMp=0, sLapos=0;
-  acts.forEach(a => {
-    const precio = parseFloat(document.getElementById('precio-'+a.id)?.value) || 0;
-    sEf    += precio * (parseInt(document.getElementById('v-ef-'+a.id)?.value)||0);
-    sUsdCant += parseInt(document.getElementById('v-usd-'+a.id)?.value)||0;
-    sMp    += precio * (parseInt(document.getElementById('v-mp-'+a.id)?.value)||0);
-    sLapos += precio * (parseInt(document.getElementById('v-lapos-'+a.id)?.value)||0);
+  precios.forEach(p => {
+    sEf += p.ars * (parseInt(document.getElementById('v-ef-'+p.id)?.value)||0);
+    sUsdCant += parseInt(document.getElementById('v-usd-'+p.id)?.value)||0;
+    sMp += p.ars * (parseInt(document.getElementById('v-mp-'+p.id)?.value)||0);
+    sLapos += p.ars * (parseInt(document.getElementById('v-lapos-'+p.id)?.value)||0);
   });
-
+  const efEsperado = sEf - totalDescuentosPorMedio('ef');
+  const mpEsperado = sMp - totalDescuentosPorMedio('mp');
+  const laposEsperado = sLapos - totalDescuentosPorMedio('lapos');
   const setDif = (elId, real, esperado, esCantidad) => {
     const el = document.getElementById(elId);
     if (isNaN(real)) { el.textContent='—'; el.className='dif'; return; }
@@ -596,22 +727,16 @@ function recalcDifs() {
     else if (dif > 0) { el.textContent='+'+fmtVal(dif)+' (sobra)'; el.className='dif up'; }
     else { el.textContent=fmtVal(dif)+' (falta)'; el.className='dif down'; }
   };
-  setDif('d-ef', parseFloat(document.getElementById('r-ef').value), sEf, false);
+  setDif('d-ef', parseFloat(document.getElementById('r-ef').value), efEsperado, false);
   setDif('d-usd', parseFloat(document.getElementById('r-usd').value), sUsdCant, true);
-  setDif('d-mp', parseFloat(document.getElementById('r-mp').value), sMp, false);
-  setDif('d-lapos', parseFloat(document.getElementById('r-lapos').value), sLapos, false);
+  setDif('d-mp', parseFloat(document.getElementById('r-mp').value), mpEsperado, false);
+  setDif('d-lapos', parseFloat(document.getElementById('r-lapos').value), laposEsperado, false);
 }
 
-// ═══════════════════════════════════════════════════════════════
-// FOTO
-// ═══════════════════════════════════════════════════════════════
 function cargarFoto() {
   const file = document.getElementById('foto').files[0];
   if (!file) return;
-  if (file.size > 2*1024*1024) {
-    alert('La imagen pesa más de 2 MB. Usá una más chica.');
-    return;
-  }
+  if (file.size > 2*1024*1024) { alert('La imagen pesa más de 2 MB.'); return; }
   const reader = new FileReader();
   reader.onload = e => {
     fotoData = e.target.result;
@@ -622,74 +747,91 @@ function cargarFoto() {
   reader.readAsDataURL(file);
 }
 
-// ═══════════════════════════════════════════════════════════════
-// GUARDAR CIERRE
-// ═══════════════════════════════════════════════════════════════
 function mostrarModal(titulo, mensaje, onConfirm) {
   document.getElementById('modal-title').textContent = titulo;
   document.getElementById('modal-body').textContent = mensaje;
   document.getElementById('modal-confirm').classList.add('open');
-  document.getElementById('btn-confirmar').onclick = () => {
-    cerrarModal();
-    onConfirm();
-  };
+  document.getElementById('btn-confirmar').onclick = () => { cerrarModal(); onConfirm(); };
 }
 function cerrarModal() { document.getElementById('modal-confirm').classList.remove('open'); }
 
 function guardarCierre() {
   const fecha = document.getElementById('fecha').value;
   if (!fecha) { mostrarAlerta('Ingresá la fecha', 'error'); return; }
+  if (fechaBloqueada) { mostrarAlerta('No se puede guardar en una fecha bloqueada', 'error'); return; }
 
-  const acts = actsDeMiBoleteria();
+  // CASO ESPECIAL: caja cerrada
+  if (cajaCerrada) {
+    const motivo = document.getElementById('motivo-cerrada').value.trim();
+    if (!motivo) { mostrarAlerta('Ingresá el motivo del cierre', 'error'); return; }
+    const cierre = {
+      fecha,
+      ventasPorActividad: {},
+      ventas: {ef: 0, usd: 0, mp: 0, lapos: 0},
+      descuentos: [],
+      real: {ef: null, usd: null, mp: null, lapos: null},
+      z: 0,
+      totalCant: 0,
+      totalCobrado: 0,
+      foto: null,
+      cajaCerrada: true,
+      motivoCierre: motivo
+    };
+    mostrarModal('¿Confirmás caja cerrada?',
+      'Vas a registrar el día ' + fecha + ' como caja cerrada.\nMotivo: ' + motivo,
+      () => enviarCierre(cierre));
+    return;
+  }
+
+  // CASO NORMAL
   let totalCant = 0, sEf=0, sUsd=0, sMp=0, sLapos=0;
   const ventas = {};
-
-  acts.forEach(a => {
-    const precio = parseFloat(document.getElementById('precio-'+a.id)?.value) || 0;
-    const bEf = parseInt(document.getElementById('v-ef-'+a.id)?.value)||0;
-    const bUsd = parseInt(document.getElementById('v-usd-'+a.id)?.value)||0;
-    const bMp = parseInt(document.getElementById('v-mp-'+a.id)?.value)||0;
-    const bLapos = parseInt(document.getElementById('v-lapos-'+a.id)?.value)||0;
+  precios.forEach(p => {
+    const bEf = parseInt(document.getElementById('v-ef-'+p.id)?.value)||0;
+    const bUsd = parseInt(document.getElementById('v-usd-'+p.id)?.value)||0;
+    const bMp = parseInt(document.getElementById('v-mp-'+p.id)?.value)||0;
+    const bLapos = parseInt(document.getElementById('v-lapos-'+p.id)?.value)||0;
     const tot = bEf+bUsd+bMp+bLapos;
     if (tot > 0) {
-      ventas[a.id] = {precio, bEf, bUsd, bMp, bLapos, totBol: tot};
+      ventas[p.id] = {actividad: p.actividad, precio: p.ars, precioUSD: p.usd, bEf, bUsd, bMp, bLapos, totBol: tot};
       totalCant += tot;
-      sEf += precio*bEf; sUsd += bUsd; sMp += precio*bMp; sLapos += precio*bLapos;
+      sEf += p.ars*bEf; sUsd += bUsd; sMp += p.ars*bMp; sLapos += p.ars*bLapos;
     }
   });
 
-  const desc = parseFloat(document.getElementById('desc-monto').value) || 0;
+  const descuentosLimpios = descuentos.filter(d => d.monto > 0);
   const valorZ = parseFloat(document.getElementById('valor-z').value) || 0;
-  const totalCobrado = sEf + sMp + sLapos - desc;
+  const dEf = descuentosLimpios.filter(d=>d.medio==='ef').reduce((s,d)=>s+d.monto,0);
+  const dMp = descuentosLimpios.filter(d=>d.medio==='mp').reduce((s,d)=>s+d.monto,0);
+  const dLapos = descuentosLimpios.filter(d=>d.medio==='lapos').reduce((s,d)=>s+d.monto,0);
+  const efNeto = sEf - dEf, mpNeto = sMp - dMp, laposNeto = sLapos - dLapos;
+  const totalCobrado = efNeto + mpNeto + laposNeto;
 
   if (totalCant === 0 && totalCobrado === 0) {
-    mostrarAlerta('No hay ventas cargadas', 'error');
+    mostrarAlerta('No hay ventas cargadas. Si no hubo actividad, marcá "No se abrió esta boletería hoy".', 'error');
     return;
   }
 
   const cierre = {
     fecha,
     ventasPorActividad: ventas,
-    ventas: {ef: sEf, usd: sUsd, mp: sMp, lapos: sLapos},
+    ventas: {ef: efNeto, usd: sUsd, mp: mpNeto, lapos: laposNeto},
+    ventasBrutas: {ef: sEf, mp: sMp, lapos: sLapos},
+    descuentos: descuentosLimpios,
     real: {
-      ef:    parseFloat(document.getElementById('r-ef').value) || null,
-      usd:   parseFloat(document.getElementById('r-usd').value) || null,
-      mp:    parseFloat(document.getElementById('r-mp').value) || null,
+      ef: parseFloat(document.getElementById('r-ef').value) || null,
+      usd: parseFloat(document.getElementById('r-usd').value) || null,
+      mp: parseFloat(document.getElementById('r-mp').value) || null,
       lapos: parseFloat(document.getElementById('r-lapos').value) || null
     },
-    z: valorZ,
-    desc,
-    descMotivo: document.getElementById('desc-motivo').value.trim(),
-    totalCant,
-    totalCobrado,
-    foto: fotoData
+    z: valorZ, totalCant, totalCobrado, foto: fotoData,
+    cajaCerrada: false
   };
 
-  mostrarModal(
-    '¿Confirmás el cierre?',
-    `Fecha: ${fecha} · ${totalCant} boletos · Total ${fmt(totalCobrado)}`,
-    () => enviarCierre(cierre)
-  );
+  const totalDesc = dEf+dMp+dLapos;
+  let resumen = `Fecha: ${fecha}\n${totalCant} boletos · Total ${fmt(totalCobrado)}`;
+  if (totalDesc > 0) resumen += `\n(con ${fmt(totalDesc)} en descuentos)`;
+  mostrarModal('¿Confirmás el cierre?', resumen, () => enviarCierre(cierre));
 }
 
 async function enviarCierre(cierre) {
@@ -699,58 +841,48 @@ async function enviarCierre(cierre) {
   try {
     const res = await llamarAPI({
       action: 'guardarCierre',
-      usuario: session.usuario,
-      clave: session.clave,
-      cierre
+      usuario: session.usuario, clave: session.clave, cierre
     });
     if (res.ok) {
       mostrarAlerta('✓ Cierre guardado correctamente', 'success');
       // Limpiar
-      actsDeMiBoleteria().forEach(a => {
-        ['v-ef-','v-usd-','v-mp-','v-lapos-'].forEach(p => {
-          const el = document.getElementById(p+a.id); if(el) el.value='';
-        });
-      });
-      ['desc-monto','desc-motivo','valor-z','r-ef','r-usd','r-mp','r-lapos']
-        .forEach(id => document.getElementById(id).value='');
+      limpiarCamposVenta();
       fotoData = null;
       document.getElementById('foto').value='';
       document.getElementById('foto-preview').style.display='none';
-      recalcTotales();
+      // Si era caja cerrada, desmarcar
+      if (cajaCerrada) {
+        toggleCajaCerrada();
+        document.getElementById('motivo-cerrada').value = '';
+      }
+      // Re-verificar la fecha (ahora estará marcada como duplicada)
+      verificarFechaSeleccionada();
       window.scrollTo({top:0, behavior:'smooth'});
     } else {
+      // Error específico de duplicado o calendario
       mostrarAlerta(res.error || 'Error al guardar', 'error');
+      // Si fue por calendario o duplicado, refrescar el banner
+      if (res.tipo === 'duplicado' || res.tipo === 'calendario') {
+        verificarFechaSeleccionada();
+      }
     }
-  } catch (err) {
-    mostrarAlerta(err.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Guardar cierre del día';
-  }
+  } catch (err) { mostrarAlerta(err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Guardar cierre del día'; }
 }
 
 function mostrarAlerta(msg, tipo) {
   const el = document.getElementById('alert-app');
   el.className = 'alert alert-'+tipo+' show';
   el.textContent = msg;
-  setTimeout(() => el.classList.remove('show'), 4000);
+  setTimeout(() => el.classList.remove('show'), 5000);
 }
 
-// ═══════════════════════════════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════════════════════════════
 function init() {
-  if (!serverUrl) {
-    mostrarPantalla('config');
-    return;
-  }
+  if (!serverUrl) { mostrarPantalla('config'); return; }
   const s = sessionStorage.getItem('pav_session');
   if (s) {
-    try {
-      session = JSON.parse(s);
-      mostrarApp();
-      return;
-    } catch(e){}
+    try { session = JSON.parse(s); cargarPreciosYMostrar(); return; }
+    catch(e){}
   }
   mostrarPantalla('login');
 }
